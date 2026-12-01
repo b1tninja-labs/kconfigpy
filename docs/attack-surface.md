@@ -34,8 +34,13 @@ requested = set()
 for fragment in sorted((fw / "kernel" / "fragments").glob("*.config")):
     requested |= requested_by(read_config(fragment))
 modules = module_map(Path("<kernel tree>"), "x86")  # needs the 6.18.62 tree
-result = surface(resolved, modules, read_banned(fw / "kernel/banned.list"),
-                 read_exclude(fw / "kernel/exclude.list"), requested=requested)
+result = surface(
+    resolved,
+    modules,
+    read_banned(fw / "kernel/banned.list"),
+    read_exclude(fw / "kernel/exclude.list"),
+    requested=requested,
+)
 print(report_text(result))
 ```
 
